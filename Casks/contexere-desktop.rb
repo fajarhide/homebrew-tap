@@ -7,6 +7,11 @@ cask "contexere-desktop" do
   desc "Desktop app for Contexere: what your AI agents see and what it saved"
   homepage "https://github.com/fajarhide/contexere"
 
+  livecheck do
+    url :url
+    strategy :github_latest
+  end
+
   # The app reads everything through the contexere CLI, so installing one installs both,
   # and brew upgrade keeps their versions together.
   depends_on formula: "fajarhide/tap/contexere"
