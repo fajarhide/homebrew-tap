@@ -22,9 +22,10 @@ cask "contexere-desktop" do
   # Ad-hoc signed, not notarized. Homebrew quarantines every cask and
   # (since 6.0) dropped --no-quarantine, so clear the flag ourselves or
   # the first launch is blocked by Gatekeeper.
-  postflight do
-    system_command "/usr/bin/xattr",
-                   args: ["-dr", "com.apple.quarantine", "#{appdir}/Contexere.app"]
+  postflight_steps do
+    run "/usr/bin/xattr",
+        args:           ["-dr", "com.apple.quarantine", "{{appdir}}/Contexere.app"],
+        writable_paths: ["{{appdir}}/Contexere.app"]
   end
 
   caveats <<~EOS
