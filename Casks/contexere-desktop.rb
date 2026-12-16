@@ -1,6 +1,6 @@
 cask "contexere-desktop" do
-  version "0.9.4"
-  sha256 "ecaa1c943da721a22deb284fbaa0147e83ddae810b336af326b90b9ba4cefd21"
+  version "0.9.5"
+  sha256 "99091c4244f5e6cc748bf4af5c4e4a0e264b9e2c106d8565ab0a2ee6fa3eba7f"
 
   url "https://github.com/fajarhide/contexere/releases/download/v#{version}/contexere-desktop-v#{version}-aarch64-apple-darwin.dmg"
   name "Contexere"
