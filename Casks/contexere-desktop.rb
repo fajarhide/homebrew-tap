@@ -12,8 +12,10 @@ cask "contexere-desktop" do
     strategy :github_latest
   end
 
-  # The app reads everything through the contexere CLI, so installing one installs both,
-  # and brew upgrade keeps their versions together.
+  # The app reads everything through the contexere CLI, so installing the cask installs
+  # the formula too. A cask upgrade does not upgrade the formula: run
+  # brew upgrade fajarhide/tap/contexere for the CLI. From 0.9.5 that formula also
+  # installs the app on Apple silicon (fajarhide/contexere#1284).
   depends_on formula: "fajarhide/tap/contexere"
   depends_on arch: :arm64
 
